@@ -1,19 +1,19 @@
 from pathlib import Path
 import re
 
-# مسار مجلد الكتب (اللي فيه ملفات الـ PDF)
+# Books folder
 PDF_DIR = Path(r"C:\Personal\Books\Books\Books\Books")
 
-# مسار مجلد الأغلفة (اللي طلعنا فيه الصور)
+# covers folder
 COVERS_DIR = Path(r"C:\Personal\Books\Books\Covers")
 
-# المسار اللي هتتحفظ فيه النوتس جوه الـ Vault بتاع Obsidian
+# vault dir
 NOTES_DIR = Path(r"C:\Personal\Books\Books\Book Notes")
 NOTES_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def clean_title(filename: str) -> str:
-  # شيل كل علامات z-library والمسافات الزيادة عشان الاسم يبقى نضيف في Bookshelf
+  # processing file names
   name = filename.strip()
   name = re.sub(
       r"\s*\((z-library|Z-Library|1lib|z-lib).*?\)",
@@ -28,7 +28,7 @@ def clean_title(filename: str) -> str:
 for pdf_path in PDF_DIR.glob("*.pdf"):
   stem = pdf_path.stem
 
-  # تخطي النسخة المكررة بالعربي
+  # avoiding duplicates
   if "نسخة" in stem:
     continue
 
@@ -36,7 +36,6 @@ for pdf_path in PDF_DIR.glob("*.pdf"):
   title = clean_title(stem)
   note_path = NOTES_DIR / f"{title}.md"
 
-  # لو النوت موجودة قبل كده، متمسحش اللي كاتبه جواها
   if note_path.exists():
     print(f"Skipped (already exists): {note_path.name}")
     continue
@@ -58,5 +57,5 @@ tags:
 ## Notes & Highlights
 
 """
-  note_path.write_text(content, encoding="utf-8")
-  print(f"Created: {note_path.name}")
+   note_path.write_text(content, encoding="utf-8")
+   print(f"Created: {note_path.name}")
